@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazer Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login">
+
+        <h2>Fazer Login</h2>
+
+        <form id="loginForm">
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email"
+            placeholder="Digite seu e-mail" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha"
+            placeholder="Digite sua senha" required>
+
+            <button type="submit">Entrar</button>
+
+        </form>
+
+        <p id="resultado"></p>
+
+        <p>Esqueceu sua senha?</p>
+
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let senha = document.getElementById("senha").value;
+
+            if (email == "" || senha == "") {
+                document.getElementById("resultado").innerHTML =
+                "Preencha todos os campos.";
+            } else {
+                document.getElementById("resultado").innerHTML =
+                "Login preenchido com sucesso!";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
